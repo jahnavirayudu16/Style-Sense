@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Recommendations - StyleSense</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <h1 class="logo">✨ StyleSense</h1>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="recommendations.html" class="active">Recommendations</a></li>
+                    <li><a href="image-upload.html">Upload</a></li>
+                    <li><a href="trends.html">Trends</a></li>
+                    <li><a href="dashboard.html">My Looks</a></li>
+                    <li><a href="chat.html">Chat Stylist</a></li>
+                </ul>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="recommendations-section">
+            <h2>Get Your Personalized Outfit Recommendation</h2>
+            <p class="subtitle">Tell us about your style preferences and get AI-powered suggestions</p>
+
+            <div class="form-container">
+                <canvas id="form-bg-canvas" class="form-bg-canvas" aria-hidden="true"></canvas>
+                <form id="preferencesForm">
+                    <div class="form-group">
+                        <label for="occasion">🎭 Occasion</label>
+                        <select id="occasion" required>
+                            <option value="">Select an occasion</option>
+                            <option value="Party">Party</option>
+                            <option value="Casual">Casual</option>
+                            <option value="Office">Office</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Date">Date</option>
+                            <option value="Gym">Gym</option>
+                            <option value="Beach">Beach</option>
+                            <option value="Formal">Formal</option>
+                            <option value="Brunch">Brunch</option>
+                            <option value="Concert">Concert</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Festival">Festival</option>
+                            <option value="Photoshoot">Photoshoot</option>
+                            <option value="Holiday">Holiday</option>
+                            <option value="Casual Date">Casual Date</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">👤 Gender</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Non-binary">Non-binary</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="colors">🎨 Favorite Colors</label>
+                        <input type="text" id="colors" placeholder="Select from palette or type colors" required>
+                        <div class="color-palette" id="colorPalette" aria-hidden="false">
+                            <!-- Preset swatches -->
+                            <button type="button" class="swatch" data-color="#ff7aa2" style="background:#ff7aa2" title="Pink"></button>
+                            <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff;border:1px solid #ddd" title="White"></button>
+                            <button type="button" class="swatch" data-color="#000000" style="background:#000000" title="Black"></button>
+                            <button type="button" class="swatch" data-color="#ffc857" style="background:#ffc857" title="Yellow"></button>
+                            <button type="button" class="swatch" data-color="#6be3b4" style="background:#6be3b4" title="Mint"></button>
+                            <button type="button" class="swatch" data-color="#8ec5ff" style="background:#8ec5ff" title="Sky Blue"></button>
+                            <button type="button" class="swatch" data-color="#9b84ff" style="background:#9b84ff" title="Lavender"></button>
+                            <button type="button" class="swatch" data-color="#f093fb" style="background:#f093fb" title="Magenta"></button>
+                            <button type="button" class="swatch" data-color="#f94144" style="background:#f94144" title="Crimson"></button>
+                            <button type="button" class="swatch" data-color="#f3722c" style="background:#f3722c" title="Orange"></button>
+                            <button type="button" class="swatch" data-color="#f9c74f" style="background:#f9c74f" title="Mustard"></button>
+                            <button type="button" class="swatch" data-color="#90be6d" style="background:#90be6d" title="Green"></button>
+                            <button type="button" class="swatch" data-color="#43aa8b" style="background:#43aa8b" title="Teal"></button>
+                            <button type="button" class="swatch" data-color="#577590" style="background:#577590" title="Indigo"></button>
+                            <button type="button" class="swatch" data-color="#b5179e" style="background:#b5179e" title="Deep Magenta"></button>
+                            <button type="button" class="swatch" data-color="#ffd6a5" style="background:#ffd6a5" title="Peach"></button>
+                            <button type="button" class="swatch" data-color="#c4aead" style="background:#c4aead" title="Mauve"></button>
+                            <button type="button" class="swatch" data-color="#2a9d8f" style="background:#2a9d8f" title="Sea Green"></button>
+                            <button type="button" class="swatch" data-color="#264653" style="background:#264653" title="Deep Teal"></button>
+                            <button type="button" class="swatch" data-color="#e76f51" style="background:#e76f51" title="Terra Cotta"></button>
+                            <button type="button" class="swatch" data-color="#e0aaff" style="background:#e0aaff" title="Lavender Blue"></button>
+                            <button type="button" class="swatch" data-color="#a3c4f3" style="background:#a3c4f3" title="Powder Blue"></button>
+                            <button type="button" class="swatch" data-color="#b5ead7" style="background:#b5ead7" title="Mint Cream"></button>
+                            <button type="button" class="swatch" data-color="#ffdac1" style="background:#ffdac1" title="Apricot"></button>
+                            <button type="button" class="swatch" data-color="#ffb7b2" style="background:#ffb7b2" title="Light Pink"></button>
+                            <button type="button" class="swatch" data-color="#b28dff" style="background:#b28dff" title="Light Purple"></button>
+                            <button type="button" class="swatch" data-color="#ffe066" style="background:#ffe066" title="Lemon"></button>
+                            <button type="button" class="swatch" data-color="#caff70" style="background:#caff70" title="Green Yellow"></button>
+                            <button type="button" class="swatch" data-color="#70d6ff" style="background:#70d6ff" title="Sky Blue"></button>
+                            <input type="color" id="customColor" class="custom-color" title="Pick custom color">
+                            <button type="button" id="clearColors" class="btn btn-secondary" style="margin-left:12px;">Clear</button>
+                        </div>
+                        <small class="subtitle">Click swatches to add/remove colors; or pick a custom color.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">💰 Budget Range</label>
+                        <select id="budget" required>
+                            <option value="">Select budget</option>
+                            <option value="Budget">Budget (Low)</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Premium">Premium</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="styleType">👗 Style Type</label>
+                        <select id="styleType" required>
+                            <option value="">Select style</option>
+                            <option value="Traditional">Traditional</option>
+                            <option value="Western">Western</option>
+                            <option value="Streetwear">Streetwear</option>
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Bohemian">Bohemian</option>
+                            <option value="Vintage">Vintage</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Casual Chic">Casual Chic</option>
+                            <option value="Smart Casual">Smart Casual</option>
+                            <option value="Business Formal">Business Formal</option>
+                            <option value="Preppy">Preppy</option>
+                            <option value="Grunge">Grunge</option>
+                            <option value="K-Pop Inspired">K-Pop Inspired</option>
+                            <option value="Athleisure">Athleisure</option>
+                            <option value="Boho Luxe">Boho Luxe</option>
+                            <option value="Street Luxe">Street Luxe</option>
+                            <option value="Retro">Retro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bodyType">💪 Body Type (Optional)</label>
+                        <select id="bodyType">
+                            <option value="">Not specified</option>
+                            <option value="Slim">Slim</option>
+                            <option value="Athletic">Athletic</option>
+                            <option value="Average">Average</option>
+                            <option value="Curvy">Curvy</option>
+                            <option value="Plus Size">Plus Size</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Get Outfit Recommendations</button>
+                </form>
+            </div>
+
+            <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Crafting your perfect outfit...</p>
+            </div>
+
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <h3>✨ Your AI-Powered Outfit Recommendation</h3>
+                <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+                    <div id="recommendationResult" class="recommendation-box" style="flex:1;min-width:220px;"></div>
+                    <div id="colorPreview" class="color-preview" aria-hidden="true" title="Selected color preview"></div>
+                </div>
+                <div class="result-actions">
+                    <button class="btn btn-secondary" id="saveOutfitBtn">💾 Save This Outfit</button>
+                    <button class="btn btn-secondary" id="newRecommendationBtn">🔄 Get New Recommendation</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 StyleSense. All rights reserved. | Made with ❤️ by AI Fashion Team</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('preferencesForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                user_id: 'user_' + Date.now(),
+                occasion: document.getElementById('occasion').value,
+                gender: document.getElementById('gender').value,
+                favorite_colors: document.getElementById('colors').value,
+                budget: document.getElementById('budget').value,
+                style_type: document.getElementById('styleType').value,
+                body_type: document.getElementById('bodyType').value || 'Not specified'
+            };
+
+            // Show loading
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+
+            try {
+                // Save preferences
+                await fetch(`${API_URL}/preferences`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                // Get recommendations
+                const response = await fetch(`${API_URL}/recommendations`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('recommendationResult').innerHTML = 
+                        `<div class="recommendation-text">${data.recommendation.replace(/\n/g, '<br>')}</div>`;
+                    document.getElementById('resultsContainer').style.display = 'block';
+
+                    // Store for saving
+                    window.currentRecommendation = {
+                        outfit_description: data.recommendation,
+                        accessories: 'See full recommendation above',
+                        styling_tips: 'See full recommendation above',
+                        occasion: formData.occasion,
+                        user_id: formData.user_id
+                    };
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Error fetching recommendations: ' + error.message);
+            } finally {
+                document.getElementById('loadingSpinner').style.display = 'none';
+            }
+        });
+
+        document.getElementById('saveOutfitBtn').addEventListener('click', async () => {
+            if (window.currentRecommendation) {
+                try {
+                    const response = await fetch(`${API_URL}/saved-outfits`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(window.currentRecommendation)
+                    });
+
+                    if (response.ok) {
+                        alert('✨ Outfit saved to your collection!');
+                    }
+                } catch (error) {
+                    alert('Error saving outfit: ' + error.message);
+                }
+            }
+        });
+
+        document.getElementById('newRecommendationBtn').addEventListener('click', () => {
+            document.getElementById('preferencesForm').reset();
+            document.getElementById('resultsContainer').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
